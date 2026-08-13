@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskCircle - Group Calendar & Real Task Notification Hub</title>
+  <meta name="description" content="Zero-login group calendar where you create task circles, assign scheduled tasks, and dispatch real email and SMS notifications from creator contact details."/>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="brand-header">
+        <div class="brand-icon">
+          <span class="material-symbols-outlined" style="font-size: 22px;">all_inclusive</span>
+        </div>
+        <span class="brand-title">TaskCircle</span>
+      </div>
+
+      <nav class="nav-section">
+        <button class="nav-item active" data-view="calendar">
+          <span class="material-symbols-outlined">calendar_today</span>
+          <span>Calendar</span>
+        </button>
+        <button class="nav-item" data-view="groups">
+          <span class="material-symbols-outlined">group</span>
+          <span>Groups</span>
+        </button>
+        <button class="nav-item" data-view="tasks">
+          <span class="material-symbols-outlined">format_list_bulleted</span>
+          <span>All Tasks</span>
+        </button>
+        
+        <a href="http://localhost:3001/mailbox" target="_blank" class="nav-item" style="margin-top: 12px; border: 1px dashed var(--color-primary); color: var(--color-primary); background: var(--color-primary-light);">
+          <span class="material-symbols-outlined">mark_email_read</span>
+          <span>Open Mailbox ↗</span>
+        </a>
+      </nav>
+
+      <button class="btn-new-task-sidebar" onclick="openTaskModal()">
+        <span class="material-symbols-outlined">add</span>
+        <span>New Task</span>
+      </button>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-content">
+
+      <!-- Top Navigation Header -->
+      <header class="top-navbar">
+        <div class="top-navbar-title">
+          <span class="material-symbols-outlined" style="color: var(--color-primary);">calendar_month</span>
+          <span id="header-title-text">Calendar Overview</span>
+        </div>
+
+        <div class="top-navbar-actions">
+          <!-- User Profile Settings Button -->
+          <div class="user-profile-badge" id="btn-user-profile" onclick="openUserProfileModal()" title="Edit Your Profile & Sender Info">
+            <div class="user-avatar" id="user-badge-avatar">U</div>
+            <span style="font-size: 13px; font-weight: 600;" id="user-badge-name">User Profile</span>
+            <span class="material-symbols-outlined" style="font-size: 16px; color: var(--color-on-surface-muted);">settings</span>
+          </div>
+
+          <a href="http://localhost:3001/mailbox" target="_blank" class="btn btn-outline" style="font-size: 13px; padding: 8px 14px; background: var(--color-primary-light); color: var(--color-primary); border-color: var(--color-primary-light);" title="View Delivered HTML Emails">
+            <span class="material-symbols-outlined" style="font-size: 18px;">all_inbox</span>
+            View Mailbox
+          </a>
+
+          <button class="btn btn-outline" onclick="openGroupModal()" style="font-size: 13px; padding: 8px 14px;">
+            <span class="material-symbols-outlined" style="font-size: 18px;">group_add</span>
+            + Create Group
+          </button>
+          
+          <button class="icon-btn" id="btn-notification-bell" title="Notification Logs">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="badge-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- View Container -->
+      <div class="view-container">
+
+        <!-- VIEW 1: CALENDAR -->
+        <section class="page-view active" id="view-calendar">
+          
+          <!-- Calendar Controls -->
+          <div class="calendar-controls">
+            <div class="date-nav-group">
+              <h2 class="calendar-month-heading" id="calendar-month-heading">August 2026</h2>
+              <div class="pill-segmented-control" style="background: var(--color-surface); border: 1px solid var(--color-border);">
+                <button class="pill-btn" id="btn-prev-month" title="Previous Month">
+                  <span class="material-symbols-outlined" style="font-size: 18px;">chevron_left</span>
+                </button>
+                <button class="pill-btn" id="btn-today">Today</button>
+                <button class="pill-btn" id="btn-next-month" title="Next Month">
+                  <span class="material-symbols-outlined" style="font-size: 18px;">chevron_right</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- View Segmented Switch -->
+            <div class="pill-segmented-control">
+              <button class="pill-btn active" data-mode="month">Month</button>
+              <button class="pill-btn" data-mode="week">Agenda</button>
+            </div>
+          </div>
+
+          <!-- Month Grid View -->
+          <div class="calendar-grid-card" id="calendar-grid-card">
+            <div class="calendar-weekdays-header">
+              <div class="weekday-cell">Sun</div>
+              <div class="weekday-cell">Mon</div>
+              <div class="weekday-cell">Tue</div>
+              <div class="weekday-cell">Wed</div>
+              <div class="weekday-cell">Thu</div>
+              <div class="weekday-cell">Fri</div>
+              <div class="weekday-cell">Sat</div>
+            </div>
+            <div class="calendar-days-grid" id="calendar-days-grid">
+              <!-- Dynamically rendered by app.js -->
+            </div>
+          </div>
+
+          <!-- Agenda List Container -->
+          <div class="agenda-list-view" id="agenda-view-container" style="display: none;">
+            <!-- Dynamically rendered by app.js -->
+          </div>
+
+        </section>
+
+        <!-- VIEW 2: GROUPS -->
+        <section class="page-view" id="view-groups">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+            <div>
+              <h2 style="font-size: 24px; font-weight: 800;">Collaboration Groups</h2>
+              <p style="color: var(--color-on-surface-muted); font-size: 14px;">
+                Create groups with members' emails and phone numbers. When a task is assigned, notifications dispatch automatically from the creator.
+              </p>
+            </div>
+            <button class="btn btn-primary" onclick="openGroupModal()">
+              <span class="material-symbols-outlined">group_add</span>
+              Create Group
+            </button>
+          </div>
+
+          <div class="groups-grid" id="groups-grid">
+            <!-- Dynamically rendered by app.js -->
+          </div>
+        </section>
+
+        <!-- VIEW 3: ALL TASKS -->
+        <section class="page-view" id="view-tasks">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+            <div>
+              <h2 style="font-size: 24px; font-weight: 800;">All Tasks</h2>
+              <p style="color: var(--color-on-surface-muted); font-size: 14px;">
+                Manage scheduled tasks, check completion status, and review assignees. Tasks older than 7 days are automatically purged.
+              </p>
+            </div>
+            <button class="btn btn-primary" onclick="openTaskModal()">
+              <span class="material-symbols-outlined">add</span>
+              + New Task
+            </button>
+          </div>
+
+          <div class="agenda-list-view" id="all-tasks-list">
+            <!-- Dynamically rendered by app.js -->
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- MODAL 0: FIRST-TIME USER ONBOARDING -->
+  <div class="modal-overlay" id="modal-onboarding">
+    <div class="modal-box" style="max-width: 500px;">
+      <div class="modal-header" style="background: linear-gradient(135deg, var(--color-primary), var(--color-primary-container)); color: white; border-radius: var(--radius-xl) var(--radius-xl) 0 0;">
+        <div>
+          <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; opacity: 0.85;">Welcome to TaskCircle</div>
+          <h2 style="font-size: 22px; font-weight: 800; margin-top: 4px;">Set Up Your Sender Profile</h2>
+        </div>
+        <span class="material-symbols-outlined" style="font-size: 32px; opacity: 0.9;">badge</span>
+      </div>
+
+      <form onsubmit="handleOnboardingSubmit(event)">
+        <div class="modal-body">
+          <p style="font-size: 13px; color: var(--color-on-surface-muted);">
+            Please enter your contact details. These details will be saved in your browser and used as the <strong>Sender & Organizer info</strong> for all group tasks, emails, and notifications you dispatch.
+          </p>
+
+          <div class="form-group">
+            <label class="form-label" for="onboard-name-input">Your Full Name *</label>
+            <input type="text" class="form-input" id="onboard-name-input" placeholder="e.g. Jane Doe" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="onboard-email-input">Your Email Address *</label>
+            <input type="email" class="form-input" id="onboard-email-input" placeholder="jane.doe@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="onboard-phone-input">Your Phone Number *</label>
+            <input type="tel" class="form-input" id="onboard-phone-input" placeholder="+1 (555) 019-2831" required>
+          </div>
+        </div>
+
+        <div class="modal-footer" style="justify-content: space-between;">
+          <span style="font-size: 11px; color: var(--color-on-surface-muted);">ℹ️ Editable anytime in Settings</span>
+          <button type="submit" class="btn btn-primary" style="padding: 12px 24px;">
+            <span>Save & Get Started</span>
+            <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- MODAL: USER PROFILE & SETTINGS -->
+  <div class="modal-overlay" id="modal-user-profile">
+    <div class="modal-box" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 style="font-size: 18px; font-weight: 700; display:flex; align-items:center; gap: 8px;">
+          <span class="material-symbols-outlined" style="color: var(--color-primary);">manage_accounts</span>
+          User Profile & Sender Settings
+        </h3>
+        <button class="icon-btn" onclick="closeUserProfileModal()" type="button">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <form onsubmit="handleUserProfileSubmit(event)">
+        <div class="modal-body">
+          <p style="font-size: 13px; color: var(--color-on-surface-muted);">
+            Update your contact credentials. All task notifications dispatched to your groups will display as sent from this email and phone number.
+          </p>
+
+          <div class="form-group">
+            <label class="form-label" for="profile-name-input">Full Name</label>
+            <input type="text" class="form-input" id="profile-name-input" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="profile-email-input">Email Address</label>
+            <input type="email" class="form-input" id="profile-email-input" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="profile-phone-input">Phone Number</label>
+            <input type="tel" class="form-input" id="profile-phone-input" required>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeUserProfileModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- MODAL 1: CREATE TASK -->
+  <div class="modal-overlay" id="modal-create-task">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size: 18px; font-weight: 700; display:flex; align-items:center; gap: 8px;">
+          <span class="material-symbols-outlined" style="color: var(--color-primary);">add_task</span>
+          Create & Schedule Task
+        </h3>
+        <button class="icon-btn" onclick="closeTaskModal()" type="button">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <form onsubmit="handleCreateTaskSubmit(event)">
+        <div class="modal-body">
+          
+          <div class="form-group">
+            <label class="form-label" for="task-title-input">Task Title *</label>
+            <input type="text" class="form-input" id="task-title-input" placeholder="e.g. Quarterly Team Sync & Strategy" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="task-desc-input">Description (Optional)</label>
+            <textarea class="form-textarea" id="task-desc-input" rows="3" placeholder="Add specific instructions, agenda, or links..."></textarea>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="task-date-input">Date *</label>
+              <input type="date" class="form-input" id="task-date-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="task-time-input">Time *</label>
+              <input type="time" class="form-input" id="task-time-input" value="10:00" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="task-group-select">Assign to Group *</label>
+              <select class="form-select" id="task-group-select">
+                <!-- Dynamically populated -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="task-priority-select">Priority</label>
+              <select class="form-select" id="task-priority-select">
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Notification Live Preview Banner -->
+          <div style="background: var(--color-primary-light); padding: 16px; border-radius: var(--radius-md); border-left: 4px solid var(--color-primary);">
+            <div style="font-size: 12px; font-weight: 700; color: var(--color-primary); margin-bottom: 4px; display:flex; align-items:center; gap:6px;">
+              <span class="material-symbols-outlined" style="font-size: 16px;">mark_email_read</span>
+              Real Notification Delivery Engine Active
+            </div>
+            <div id="task-notif-preview-text" style="font-size: 12px; color: var(--color-on-surface);">
+              Select a group to preview notifications.
+            </div>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeTaskModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <span>Create & Notify Group</span>
+            <span class="material-symbols-outlined" style="font-size: 16px;">send</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- MODAL 2: CREATE GROUP -->
+  <div class="modal-overlay" id="modal-create-group">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size: 18px; font-weight: 700; display:flex; align-items:center; gap: 8px;">
+          <span class="material-symbols-outlined" style="color: var(--color-primary);">group_add</span>
+          Create Collaboration Group
+        </h3>
+        <button class="icon-btn" onclick="closeGroupModal()" type="button">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <form onsubmit="handleCreateGroupSubmit(event)">
+        <div class="modal-body">
+          
+          <div class="form-group">
+            <label class="form-label" for="group-name-input">Group Name *</label>
+            <input type="text" class="form-input" id="group-name-input" placeholder="e.g. Design System Team" required>
+          </div>
+
+          <!-- Organizer Section -->
+          <div style="background: var(--color-surface-low); padding: 16px; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+            <div style="font-size: 13px; font-weight: 700; margin-bottom: 10px; display:flex; align-items:center; gap: 6px;">
+              <span class="material-symbols-outlined" style="font-size: 18px; color: var(--color-primary);">admin_panel_settings</span>
+              Your Details (Group Creator & Sender)
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 8px;">
+              <input type="text" class="form-input" id="org-name-input" placeholder="Your Full Name" required>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <input type="email" class="form-input" id="org-email-input" placeholder="Your Email Address" required>
+              <input type="tel" class="form-input" id="org-phone-input" placeholder="Your Phone Number" required>
+            </div>
+            <p style="font-size: 11px; color: var(--color-on-surface-muted); margin-top: 8px;">
+              ℹ️ Notifications for tasks in this group will display as sent from your email and phone number.
+            </p>
+          </div>
+
+          <!-- Members Section -->
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
+              <label class="form-label">Group Members (Email & Phone)</label>
+              <button type="button" onclick="addMemberRow()" class="btn btn-outline" style="padding: 4px 10px; font-size: 12px;">
+                + Add Member
+              </button>
+            </div>
+
+            <div id="group-members-container">
+              <!-- Dynamic member input rows -->
+            </div>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeGroupModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save & Create Group</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- MODAL 3: TASK DETAILS & ROSTER -->
+  <div class="modal-overlay" id="modal-task-details">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size: 18px; font-weight: 700;" id="detail-task-title">Task Details</h3>
+        <button class="icon-btn" onclick="closeTaskDetailsModal()" type="button">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div>
+          <span style="font-size: 12px; color: var(--color-on-surface-muted);">Schedule:</span>
+          <div style="font-weight: 700; font-size: 15px;" id="detail-task-date">Today at 10:00</div>
+        </div>
+
+        <div>
+          <span style="font-size: 12px; color: var(--color-on-surface-muted);">Assigned Group:</span>
+          <div style="font-weight: 700; font-size: 14px; color: var(--color-primary);" id="detail-task-group">Marketing Team</div>
+        </div>
+
+        <div>
+          <span style="font-size: 12px; color: var(--color-on-surface-muted);">Description:</span>
+          <div style="font-size: 13px; margin-top: 4px; background: var(--color-surface-low); padding: 12px; border-radius: var(--radius-md);" id="detail-task-desc">No description.</div>
+        </div>
+
+        <div>
+          <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--color-on-surface-muted);">Notification Dispatch Roster</span>
+          <div id="detail-notification-roster" style="margin-top: 8px;">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button class="btn btn-outline" onclick="deleteTask(STATE.activeTaskId)" style="color: var(--color-tertiary);">
+          <span class="material-symbols-outlined">delete</span>
+          Delete Task
+        </button>
+        <button class="btn btn-primary" onclick="closeTaskDetailsModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- NOTIFICATION DRAWER -->
+  <div class="notification-drawer" id="notification-drawer">
+    <div class="modal-header">
+      <h3 style="font-size: 18px; font-weight: 700; display:flex; align-items:center; gap: 8px;">
+        <span class="material-symbols-outlined" style="color: var(--color-primary);">notifications</span>
+        Dispatched Notification Logs
+      </h3>
+      <button class="icon-btn" id="btn-close-drawer">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div style="padding: 20px; flex: 1; overflow-y: auto;" id="drawer-logs-list">
+      <!-- Dynamically populated -->
+    </div>
+  </div>
+
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>

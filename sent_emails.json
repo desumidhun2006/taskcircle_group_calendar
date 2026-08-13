@@ -1,0 +1,16 @@
+[
+  {
+    "id": "msg-1786598781554",
+    "timestamp": "2026-08-13T05:26:21.554Z",
+    "taskTitle": "Instant Real Delivery Test",
+    "groupName": "Marketing Team",
+    "senderName": "Jane Doe",
+    "senderEmail": "jane@example.com",
+    "senderPhone": "+15550192831",
+    "recipients": [
+      "alex@example.com"
+    ],
+    "subject": "📌 [TaskCircle] Task: \"Instant Real Delivery Test\" (Marketing Team)",
+    "html": "\n      <div style=\"font-family: Arial, sans-serif; background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0;\">\n        <h2 style=\"color: #3525cd; margin-top: 0;\">📌 Task: Instant Real Delivery Test</h2>\n        <p style=\"background: #e2dfff; color: #3525cd; padding: 4px 10px; display: inline-block; border-radius: 20px; font-size: 12px; font-weight: bold;\">\n          👥 Group: Marketing Team\n        </p>\n        <p>⏰ <strong>Schedule:</strong> 2026-08-13 at 12:00</p>\n        <p>📝 <strong>Details:</strong> Testing instant mailbox delivery</p>\n        <div style=\"background: #f2f4f6; padding: 12px; border-radius: 8px; font-size: 13px; margin-top: 16px;\">\n          <strong>Sender / Creator:</strong> Jane Doe (jane@example.com • +15550192831)\n        </div>\n      </div>\n    "
+  }
+]
