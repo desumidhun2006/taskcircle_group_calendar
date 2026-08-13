@@ -1,0 +1,124 @@
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-secondary-fixed":"#00201d","error":"#ba1a1a","on-surface":"#191c1e","tertiary":"#95002b","on-primary-fixed":"#0f0069","inverse-on-surface":"#f0f1f3","primary-fixed-dim":"#c3c0ff","error-container":"#ffdad6","surface-container-high":"#e7e8ea","inverse-primary":"#c3c0ff","surface-container":"#edeef0","surface-variant":"#e1e2e4","secondary-container":"#86f2e4","on-secondary":"#ffffff","on-tertiary-fixed-variant":"#92002a","outline":"#777587","surface-container-low":"#f2f4f6","background":"#f8f9fb","on-background":"#191c1e","on-tertiary-fixed":"#40000d","on-primary-container":"#dad7ff","on-tertiary-container":"#ffd0d2","secondary-fixed":"#89f5e7","primary":"#3525cd","inverse-surface":"#2e3132","tertiary-fixed-dim":"#ffb2b7","surface-container-lowest":"#ffffff","surface-container-highest":"#e1e2e4","on-error-container":"#93000a","on-secondary-fixed-variant":"#005049","on-error":"#ffffff","outline-variant":"#c7c4d8","surface-bright":"#f8f9fb","on-primary-fixed-variant":"#3323cc","surface-dim":"#d9dadc","primary-container":"#4f46e5","on-surface-variant":"#464555","on-primary":"#ffffff","primary-fixed":"#e2dfff","tertiary-container":"#bf0f3c","tertiary-fixed":"#ffdadb","on-tertiary":"#ffffff","secondary":"#006a61","on-secondary-container":"#006f66","surface":"#f8f9fb","secondary-fixed-dim":"#6bd8cb","surface-tint":"#4d44e3"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"section-margin":"32px","grid-gutter":"12px","container-padding":"24px","stack-gap":"8px","unit":"4px"},"fontFamily":{"label-md":["Inter"],"display":["Inter"],"label-sm":["Inter"],"headline-lg":["Inter"],"headline-md":["Inter"],"body-lg":["Inter"],"body-md":["Inter"]},"fontSize":{"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"display":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"500"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}]}}}}</script><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-background font-body-md text-on-background"><aside class="fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest z-50 flex flex-col px-unit"><div class="h-16 flex items-center px-container-padding gap-stack-gap mb-section-margin"><img alt="TaskCircle Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJVPvp6_hBXhHw16QJTfROtt_jXLNeoa40tuwNB1MbIVr_T-tSpJ3J0tWzfmiF3lN_gXZ_dbBFLTEvVxAZPVfIJQNhxQxtoR54thaXjDQrCo4yLR9BaChY-VUQYYw9gP2hDl12BtESTmmrEBwTsqPaQP7rbf_ri1Og1otlSohBPHqhxRMy-VpHN2_PrhkDfCOep8Vlhq_m63-NGEhghdl-tLfMHrMOoExoXzA4ltD8GY7eyAl6pVNelA"/><span class="font-headline-md text-headline-md text-primary tracking-tight">TaskCircle</span></div><nav class="flex-1 flex flex-col gap-unit px-unit" data-active-classes="bg-primary-fixed-dim text-on-primary-fixed-variant"><a aria-current="page" class="flex items-center gap-stack-gap px-container-padding py-3 rounded-xl transition-all font-label-md bg-primary-fixed-dim text-on-primary-fixed-variant" data-path="calendar" href="#"><span class="material-symbols-outlined">calendar_today</span>Calendar</a><a class="flex items-center gap-stack-gap px-container-padding py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="groups" href="#"><span class="material-symbols-outlined">group</span>Groups</a><a class="flex items-center gap-stack-gap px-container-padding py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="all-tasks" href="#"><span class="material-symbols-outlined">format_list_bulleted</span>All Tasks</a><div class="mt-section-margin px-unit"><button class="w-full flex items-center justify-center gap-unit bg-primary text-on-primary py-3 rounded-xl font-label-md text-label-md shadow-[0_4px_12px_-2px_rgba(53,37,205,0.2)] hover:bg-primary-container transition-colors"><span class="material-symbols-outlined">add</span>New Task</button></div></nav></aside><div class="pl-[240px]"><header class="fixed top-0 left-[240px] right-0 h-16 bg-background/80 backdrop-blur-xl z-40 flex items-center justify-between px-container-padding shadow-[0_1px_8px_rgba(0,0,0,0.02)]"><div class="flex-1" id="header-context-slot"></div><div class="flex items-center gap-section-margin"><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">search</span><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">notifications</span></div></header><main class="pt-16 min-h-screen bg-background"><div class="flex flex-col w-full h-full items-center justify-center fixed inset-0 z-[100] bg-on-background/40 backdrop-blur-sm" id="create-task-modal-overlay">
+<div class="relative bg-surface-container-lowest w-full max-w-[520px] rounded-[24px] shadow-2xl flex flex-col mx-container-padding transform transition-all duration-300 scale-100 opacity-100" id="create-task-modal">
+<!-- Header -->
+<div class="flex items-center justify-between px-[32px] py-[24px]">
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">New Task</h2>
+<button aria-label="Close modal" class="w-[32px] h-[32px] flex items-center justify-center rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="close-modal-btn">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Form Body -->
+<div class="flex flex-col px-[32px] pb-[32px] gap-section-margin">
+<!-- Title Input -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest ml-unit" for="task-title">Task Title</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-lg text-body-lg px-container-padding py-[16px] rounded-[16px] border border-outline-variant focus:outline-none focus:border-primary focus:ring-[3px] focus:ring-primary/20 transition-all placeholder:text-outline-variant" id="task-title" placeholder="e.g. Submit quarterly report" type="text"/>
+</div>
+</div>
+<!-- Description Input -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest ml-unit flex items-center justify-between" for="task-desc">
+<span>Description</span>
+<span class="text-outline font-label-sm normal-case tracking-normal">Optional</span>
+</label>
+<div class="relative group">
+<textarea class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-container-padding py-[16px] rounded-[16px] border border-outline-variant focus:outline-none focus:border-primary focus:ring-[3px] focus:ring-primary/20 transition-all placeholder:text-outline-variant resize-none" id="task-desc" placeholder="Add details, links, or instructions..." rows="3"></textarea>
+</div>
+</div>
+<!-- Date & Time Row -->
+<div class="grid grid-cols-2 gap-[16px]">
+<div class="flex flex-col gap-unit">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest ml-unit" for="task-date">Date</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-[16px] top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors pointer-events-none">calendar_today</span>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md pl-[48px] pr-[16px] py-[12px] rounded-[12px] border border-outline-variant focus:outline-none focus:border-primary focus:ring-[3px] focus:ring-primary/20 transition-all cursor-pointer" id="task-date" type="date"/>
+</div>
+</div>
+<div class="flex flex-col gap-unit">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest ml-unit" for="task-time">Time</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-[16px] top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors pointer-events-none">schedule</span>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md pl-[48px] pr-[16px] py-[12px] rounded-[12px] border border-outline-variant focus:outline-none focus:border-primary focus:ring-[3px] focus:ring-primary/20 transition-all cursor-pointer" id="task-time" type="time"/>
+</div>
+</div>
+</div>
+<!-- Assign to Group -->
+<div class="flex flex-col gap-unit">
+<div class="flex items-center justify-between ml-unit mb-[4px]">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Assign to Group</label>
+<button class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors bg-transparent cursor-pointer">+ Create new group</button>
+</div>
+<!-- Custom Select / Dropdown Trigger -->
+<button class="w-full bg-surface-container flex items-center justify-between px-[16px] py-[12px] rounded-[12px] hover:bg-surface-container-high transition-colors cursor-pointer group" id="group-select-btn" type="button">
+<div class="flex items-center gap-[12px]">
+<div class="w-[32px] h-[32px] rounded-full bg-primary/10 flex items-center justify-center">
+<div class="w-[12px] h-[12px] rounded-full bg-primary"></div>
+</div>
+<span class="font-body-md text-body-md text-on-surface font-medium">Marketing Team</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors">unfold_more</span>
+</button>
+</div>
+<!-- Notification Preview -->
+<div class="bg-primary/5 rounded-[16px] p-[16px] flex items-center justify-between">
+<div class="flex flex-col gap-[4px]">
+<span class="font-label-md text-label-md text-primary">Notification Preview</span>
+<span class="font-body-md text-label-sm text-on-surface-variant">4 people will be notified by email and SMS</span>
+</div>
+<!-- Avatar Stack -->
+<div class="flex items-center -space-x-[8px]">
+<img class="w-[32px] h-[32px] rounded-full border-2 border-surface-container-lowest object-cover z-[4]" data-alt="A small circular avatar of a professional woman with short dark hair, smiling gently, against a solid pale background, highly polished corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWUi_BQLUjT3Yw24G3rx7pM3zHnsK5BVFO_5gS-H-WslmR3uqhPTJF4URBPh_h9RUwMi2edOV0nK-fBYUplBVYKWPGMxf9X-Qh2yVvDOaRu-554xll4TdYcHAhtWBHOA7-_lOxLFgZDilh4G_d0FPUt34vhl1DqHvDEcGvmRK418-pwHreihoDtD85UyzzyUcZDhGcjIdN4xdhWXeFpLmIvwxzdAHXqGDO1rd7TQnoL5dW0clYDbUdsQ"/>
+<img class="w-[32px] h-[32px] rounded-full border-2 border-surface-container-lowest object-cover z-[3]" data-alt="A small circular avatar of a man with glasses and a beard, looking off-camera thoughtfully, soft natural lighting, solid background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK2TBC5HJb4W-fZuhqGmGzoxdudAJKBFtKnMdCL38reXtS8GXQn-MJzNF6CdKDqc2iLa_4v8n4xDuZK-pBamANrIISUiA7M_5JGunX9BVigpF28Qh3BmxrY-hTQvoQB-xCQMu7qeXC2oyaUermD6sZtnhzFpZ165wZmDGjI1EWqEPfjlF8udC6mzGIIxhC5XbJrFNBhTWN_g2JyPL60LekDQ8sflTxWetKTlzxI1n15UuZBXRlPwGFqw"/>
+<img class="w-[32px] h-[32px] rounded-full border-2 border-surface-container-lowest object-cover z-[2]" data-alt="A small circular avatar of a person with colorful dyed hair in a messy bun, bright energetic expression, minimal studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr64Cxq6KPOGEZjngsrsGuTA6cifD0gBiuKrfJTUAuMnRza5LwzklL_84zatEKJXA3StXYLN1gH1I_zoyOx6pXRzza6P5ecBVcwT5jcyfNhBQGTn5A5JvQqfv5Z1G80MoE0P85lSvHhhSo-AIBxCgIrCbTI2W6brR06WYsrW_4ZH99wPqX0wbR0tT099LPzg2Y7zMG8625pdVB5Ld_Kbw_bEgdyDe30-c7qANyABUk1hhWQpz5DB71kg"/>
+<div class="w-[32px] h-[32px] rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center z-[1]">
+<span class="font-label-sm text-[10px] font-bold text-on-surface-variant">+1</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="flex items-center justify-end px-[32px] py-[24px] bg-surface-container-low rounded-b-[24px] gap-[12px]">
+<button class="px-[24px] py-[12px] rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors cursor-pointer" id="cancel-modal-btn">Cancel</button>
+<button class="px-[32px] py-[12px] rounded-full font-label-md text-label-md text-on-primary bg-primary hover:bg-primary-container shadow-[0_4px_16px_-4px_rgba(53,37,205,0.4)] transition-all cursor-pointer flex items-center gap-[8px]">
+<span>Create Task</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const overlay = document.getElementById('create-task-modal-overlay');
+    const modal = document.getElementById('create-task-modal');
+    const closeBtn = document.getElementById('close-modal-btn');
+    const cancelBtn = document.getElementById('cancel-modal-btn');
+
+    // Simple interaction to dismiss the modal (for demonstration purposes)
+    const closeModal = () => {
+      modal.style.transform = 'scale(0.95)';
+      modal.style.opacity = '0';
+      overlay.style.opacity = '0';
+      setTimeout(() => {
+        overlay.style.display = 'none';
+      }, 300);
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
+    
+    // Close on backdrop click
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        closeModal();
+      }
+    });
+
+    // Set today's date as default
+    const dateInput = document.getElementById('task-date');
+    if (dateInput) {
+      dateInput.valueAsDate = new Date();
+    }
+  });
+</script></main></div></body></html>

@@ -1,0 +1,153 @@
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-secondary-fixed":"#00201d","error":"#ba1a1a","on-surface":"#191c1e","tertiary":"#95002b","on-primary-fixed":"#0f0069","inverse-on-surface":"#f0f1f3","primary-fixed-dim":"#c3c0ff","error-container":"#ffdad6","surface-container-high":"#e7e8ea","inverse-primary":"#c3c0ff","surface-container":"#edeef0","surface-variant":"#e1e2e4","secondary-container":"#86f2e4","on-secondary":"#ffffff","on-tertiary-fixed-variant":"#92002a","outline":"#777587","surface-container-low":"#f2f4f6","background":"#f8f9fb","on-background":"#191c1e","on-tertiary-fixed":"#40000d","on-primary-container":"#dad7ff","on-tertiary-container":"#ffd0d2","secondary-fixed":"#89f5e7","primary":"#3525cd","inverse-surface":"#2e3132","tertiary-fixed-dim":"#ffb2b7","surface-container-lowest":"#ffffff","surface-container-highest":"#e1e2e4","on-error-container":"#93000a","on-secondary-fixed-variant":"#005049","on-error":"#ffffff","outline-variant":"#c7c4d8","surface-bright":"#f8f9fb","on-primary-fixed-variant":"#3323cc","surface-dim":"#d9dadc","primary-container":"#4f46e5","on-surface-variant":"#464555","on-primary":"#ffffff","primary-fixed":"#e2dfff","tertiary-container":"#bf0f3c","tertiary-fixed":"#ffdadb","on-tertiary":"#ffffff","secondary":"#006a61","on-secondary-container":"#006f66","surface":"#f8f9fb","secondary-fixed-dim":"#6bd8cb","surface-tint":"#4d44e3"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"section-margin":"32px","grid-gutter":"12px","container-padding":"24px","stack-gap":"8px","unit":"4px"},"fontFamily":{"label-md":["Inter"],"display":["Inter"],"label-sm":["Inter"],"headline-lg":["Inter"],"headline-md":["Inter"],"body-lg":["Inter"],"body-md":["Inter"]},"fontSize":{"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"display":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"500"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}]}}}}</script><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-background font-body-md text-on-background"><aside class="fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest z-50 flex flex-col px-unit"><div class="h-16 flex items-center px-container-padding gap-stack-gap mb-section-margin"><img alt="TaskCircle Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJVPvp6_hBXhHw16QJTfROtt_jXLNeoa40tuwNB1MbIVr_T-tSpJ3J0tWzfmiF3lN_gXZ_dbBFLTEvVxAZPVfIJQNhxQxtoR54thaXjDQrCo4yLR9BaChY-VUQYYw9gP2hDl12BtESTmmrEBwTsqPaQP7rbf_ri1Og1otlSohBPHqhxRMy-VpHN2_PrhkDfCOep8Vlhq_m63-NGEhghdl-tLfMHrMOoExoXzA4ltD8GY7eyAl6pVNelA"/><span class="font-headline-md text-headline-md text-primary tracking-tight">TaskCircle</span></div><nav class="flex-1 flex flex-col gap-unit px-unit" data-active-classes="bg-primary-fixed-dim text-on-primary-fixed-variant"><a class="flex items-center gap-stack-gap px-container-padding py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="calendar" href="#"><span class="material-symbols-outlined">calendar_today</span>Calendar</a><a class="flex items-center gap-stack-gap px-container-padding py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all font-label-md text-label-md" data-path="groups" href="#"><span class="material-symbols-outlined">group</span>Groups</a><a aria-current="page" class="flex items-center gap-stack-gap px-container-padding py-3 rounded-xl transition-all font-label-md bg-primary-fixed-dim text-on-primary-fixed-variant" data-path="all-tasks" href="#"><span class="material-symbols-outlined">format_list_bulleted</span>All Tasks</a><div class="mt-section-margin px-unit"><button class="w-full flex items-center justify-center gap-unit bg-primary text-on-primary py-3 rounded-xl font-label-md text-label-md shadow-[0_4px_12px_-2px_rgba(53,37,205,0.2)] hover:bg-primary-container transition-colors"><span class="material-symbols-outlined">add</span>New Task</button></div></nav></aside><div class="pl-[240px]"><header class="fixed top-0 left-[240px] right-0 h-16 bg-background/80 backdrop-blur-xl z-40 flex items-center justify-between px-container-padding shadow-[0_1px_8px_rgba(0,0,0,0.02)]"><div class="flex-1" id="header-context-slot"></div><div class="flex items-center gap-section-margin"><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">search</span><span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">notifications</span></div></header><main class="pt-16 min-h-screen bg-background"><div class="flex flex-col w-full h-full p-container-padding gap-section-margin max-w-[1440px] mx-auto">
+<!-- Top Action Bar -->
+<div class="flex flex-col md:flex-row items-center justify-between gap-stack-gap w-full bg-surface-container-lowest p-unit rounded-xl shadow-sm">
+<h1 class="font-display text-display text-on-surface px-container-padding py-2 hidden md:block">All Tasks</h1>
+<div class="flex items-center gap-stack-gap w-full md:w-auto p-2">
+<!-- Filter Dropdown (Visual Only) -->
+<div class="relative group">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-low hover:bg-surface-container-high transition-colors rounded-lg text-on-surface-variant font-label-md text-label-md">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+                    Filter by group
+                    <span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+<!-- Search -->
+<div class="relative flex-1 md:w-64 group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low hover:bg-surface-container transition-colors focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none rounded-lg text-on-surface font-body-md text-body-md placeholder:text-on-surface-variant/50" placeholder="Search tasks..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="w-full bg-surface-container-lowest rounded-[24px] shadow-md overflow-hidden flex flex-col relative group/table">
+<!-- Ambient decorative background element -->
+<div class="absolute -top-40 -right-40 w-96 h-96 bg-primary/5 rounded-full blur-[80px] pointer-events-none transition-opacity duration-700 opacity-50 group-hover/table:opacity-100"></div>
+<!-- Table Header -->
+<div class="grid grid-cols-[2fr_1fr_1fr_120px_120px] gap-grid-gutter px-container-padding py-4 border-b border-surface-variant/30 bg-surface/50 backdrop-blur-md sticky top-0 z-10">
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Task Title</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Group</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Date &amp; Time</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-center">Members</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right pr-2">Status</div>
+</div>
+<!-- Table Body -->
+<div class="flex flex-col relative z-0">
+<!-- Row 1 (Upcoming) -->
+<div class="grid grid-cols-[2fr_1fr_1fr_120px_120px] gap-grid-gutter px-container-padding py-5 items-center hover:bg-surface-container-low/50 transition-colors cursor-pointer group/row relative">
+<!-- Hover indicator line -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary scale-y-0 group-hover/row:scale-y-100 transition-transform origin-center"></div>
+<div class="flex flex-col gap-1 min-w-0 pr-4">
+<span class="font-headline-md text-headline-md text-on-surface truncate group-hover/row:text-primary transition-colors">Q3 Strategy Planning</span>
+<span class="font-body-md text-body-md text-on-surface-variant truncate">Finalize quarterly objectives and key results.</span>
+</div>
+<div class="flex items-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                        Leadership
+                    </span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Oct 12, 2023</span>
+<span class="font-body-md text-body-md text-on-surface-variant">2:00 PM - 4:00 PM</span>
+</div>
+<div class="flex items-center justify-center -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover z-30" data-alt="Professional headshot of a confident businesswoman with short dark hair, natural lighting, soft gray background, modern corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWXxhQyD66TSIowS7LBvU-23wTKyh3fqIiRwvLiE3PRfdh-X3so6Oo4d0_IOMQL5OELD95Bbv2NuZe-sxdVqFJ0yGLpyjU0BU5aPlNiVN15xuJQX_xhUhn4GjU7SfjVGLrV2MdQLyodq_kJ188aKdPohuNcPGVOPEgF-cYbTRJf5J2kcUem3kqVGro_-GSx19ln772bUBkeGPkfRoos49No01zyVEgU0irTOCDth_Kw5rcubiWHAVn4Q"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover z-20" data-alt="Professional headshot of a smiling man with glasses and a beard, wearing a casual blue button-down shirt, bright office background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM-TcBT_mM9tb-wyVEQ1C5l3JVqxSkV0MgVKgS_OQa2iQplzx8Q86pNJRMVivgCsJJxIj_czTJUV7gqTznYMIevpDX4jWxfQC6YnYZfiDnhdg9UhwqjniAlSWf1dj-cRZsauX9XXzISgMonNuyKghxWabtDZVxPyzQU5MF1s5DTSjtQ482is1y_AeJ6QTGP4c2c_mRLfiSW4Z-MGnw20JfOLaudpqBCkw8TtpM_vwxZsmp7cEnGYv5Bw"/>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm text-on-surface z-10">+3</div>
+</div>
+<div class="flex justify-end pr-2">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm uppercase tracking-widest shadow-[0_2px_8px_-2px_rgba(53,37,205,0.2)]">Upcoming</span>
+</div>
+</div>
+<div class="h-px bg-surface-variant/20 mx-container-padding"></div>
+<!-- Row 2 (Completed) -->
+<div class="grid grid-cols-[2fr_1fr_1fr_120px_120px] gap-grid-gutter px-container-padding py-5 items-center hover:bg-surface-container-low/50 transition-colors cursor-pointer group/row relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary scale-y-0 group-hover/row:scale-y-100 transition-transform origin-center"></div>
+<div class="flex flex-col gap-1 min-w-0 pr-4 opacity-70 group-hover/row:opacity-100 transition-opacity">
+<span class="font-headline-md text-headline-md text-on-surface truncate line-through decoration-surface-variant decoration-2">Client Sync: Alpha Corp</span>
+<span class="font-body-md text-body-md text-on-surface-variant truncate">Weekly touchpoint for project Alpha deliverables.</span>
+</div>
+<div class="flex items-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/10 text-secondary font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                        Client Ops
+                    </span>
+</div>
+<div class="flex flex-col opacity-70 group-hover/row:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-on-surface">Oct 10, 2023</span>
+<span class="font-body-md text-body-md text-on-surface-variant">10:00 AM - 11:00 AM</span>
+</div>
+<div class="flex items-center justify-center -space-x-2 opacity-70 group-hover/row:opacity-100 transition-opacity">
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover z-30" data-alt="Headshot of a creative professional woman with curly hair, wearing a mustard yellow sweater, warm lighting, blurred studio background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBobtdP3tvY7AXomjRAV6R2X18GZ8qzqxdD7_P9TudITElT2RKX9eVQju40layZ262TbE1WXYzmQx3aTuQ92VqHZlTakKRsYhIcVEU4V9EFQXvZ0M1_C_TWkqr6HzHK2fRVEs7Mel-wqNce47xzRG7qpPgQDJMAalMo481KWC1mzMtqCUIqLyDtnfAG4xtOzcmjBaye8gipEia_Z7VJaQAXrcb2op-pAjpRme7ttPVs8ERtuc0o6HbbuA"/>
+</div>
+<div class="flex justify-end pr-2">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm uppercase tracking-widest shadow-[0_2px_8px_-2px_rgba(0,106,97,0.2)]">Completed</span>
+</div>
+</div>
+<div class="h-px bg-surface-variant/20 mx-container-padding"></div>
+<!-- Row 3 (Overdue) -->
+<div class="grid grid-cols-[2fr_1fr_1fr_120px_120px] gap-grid-gutter px-container-padding py-5 items-center hover:bg-surface-container-low/50 transition-colors cursor-pointer group/row relative bg-error/5">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error scale-y-100"></div>
+<div class="flex flex-col gap-1 min-w-0 pr-4">
+<span class="font-headline-md text-headline-md text-error truncate">Brand Identity Refresh</span>
+<span class="font-body-md text-body-md text-on-surface-variant truncate">Deliver final vector files to the marketing team.</span>
+</div>
+<div class="flex items-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary/10 text-tertiary font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                        Design
+                    </span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-error">Oct 09, 2023</span>
+<span class="font-body-md text-body-md text-error/70">EOD</span>
+</div>
+<div class="flex items-center justify-center -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover z-30" data-alt="Profile picture of an Asian man in a dark turtleneck, looking thoughtfully away from camera, moody lighting, dark background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFZVqorpopaCcpZHlETK4jiBRgLO7I0YFxGdvxUhmVvXroe5GYYfKb1Ub2HZvqS0dkzjk9hbI1iwl6DaN9yEBXqL03u1mYPVZqjglQbq8ahQjr4d1eW-aafERfepYq_dmZgijXzndDtlEZ3afv_3fEvVsfzje2areCJ5XJvLtl3wD14yfJ9uHWvjXDChqDr47rtwsh9qKQGUMtrrZLuJy2KjfHp005Zce-pEQBRxAt1tWFm3DobBiaOw"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover z-20" data-alt="Headshot of a creative professional woman with curly hair, wearing a mustard yellow sweater, warm lighting, blurred studio background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDGfwIA_CAaQ7U-qmAjbUqGxbHVX99CLyh9Oed8nYj4eIE0dgL5aL4TAzBame4UbXvsToz3s8HBc56JtIRTkl-7PaBgE4LQn_61ELuQpZ8dDHNxycFeEOU0zv7YydflqJMvsD2kMV64GFAqfuxXnsD8-Rwd_XIRgMnrCvguLWsBrdIICIwh3DIyeWfP5uvqwMzY-JjNnAJn-5K57X_CmSQu14RqpqfgLQ-3fF1a6LDsLTKN74H-IhO7Q"/>
+</div>
+<div class="flex justify-end pr-2">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md bg-error-container text-on-error-container font-label-sm text-label-sm uppercase tracking-widest shadow-[0_2px_8px_-2px_rgba(186,26,26,0.2)] animate-pulse">Overdue</span>
+</div>
+</div>
+<div class="h-px bg-surface-variant/20 mx-container-padding"></div>
+<!-- Row 4 (Upcoming) -->
+<div class="grid grid-cols-[2fr_1fr_1fr_120px_120px] gap-grid-gutter px-container-padding py-5 items-center hover:bg-surface-container-low/50 transition-colors cursor-pointer group/row relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary scale-y-0 group-hover/row:scale-y-100 transition-transform origin-center"></div>
+<div class="flex flex-col gap-1 min-w-0 pr-4">
+<span class="font-headline-md text-headline-md text-on-surface truncate group-hover/row:text-primary transition-colors">Server Maintenance</span>
+<span class="font-body-md text-body-md text-on-surface-variant truncate">Routine patching and database backup verification.</span>
+</div>
+<div class="flex items-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-outline/10 text-outline font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                        DevOps
+                    </span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Oct 15, 2023</span>
+<span class="font-body-md text-body-md text-on-surface-variant">1:00 AM - 3:00 AM</span>
+</div>
+<div class="flex items-center justify-center -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm text-on-surface z-10">+1</div>
+</div>
+<div class="flex justify-end pr-2">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm uppercase tracking-widest shadow-[0_2px_8px_-2px_rgba(53,37,205,0.2)]">Upcoming</span>
+</div>
+</div>
+</div>
+<!-- Pagination / Footer -->
+<div class="flex items-center justify-between px-container-padding py-4 border-t border-surface-variant/30 bg-surface/30">
+<span class="font-body-md text-body-md text-on-surface-variant">Showing 1 to 4 of 42 tasks</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface-variant transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>
